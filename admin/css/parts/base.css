@@ -1,0 +1,228 @@
+/* ══════════════════════════════════════════
+   BASE — Reset, Layout, Header, Nav, Scrollbars
+   ══════════════════════════════════════════ */
+
+/* ── WordPress reset ── */
+#wpcontent { background: var(--shift-bg) !important; padding: 0 !important; }
+#wpwrap    { background: var(--shift-bg) !important; }
+.bksh-wrap { padding: 0; margin: 0; background: var(--shift-bg-mesh); background-attachment: fixed; min-height: 100vh; }
+.bksh-wrap * { box-sizing: border-box; font-family: 'Plus Jakarta Sans',system-ui,sans-serif; }
+
+/* ── Hover/interaction transitions only — geen theme-switch animatie ── */
+.bksh-stat-card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.bksh-btn       { transition: transform 0.15s ease, opacity 0.15s ease; }
+
+/* ── Header ── */
+.bksh-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 13px 26px;
+  background: var(--shift-header-bg);
+  border-bottom: 1px solid var(--shift-border);
+  position: sticky; top: 0; z-index: 200;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+.bksh-logo { display: flex; align-items: center; gap: 11px; }
+
+/* Logo PNG theme switching */
+.bksh-logo-img        { display: block; }
+.bksh-logo-img--light { display: none; }
+.bksh-wrap[data-bktheme="light"] .bksh-logo-img--dark  { display: none !important; }
+.bksh-wrap[data-bktheme="light"] .bksh-logo-img--light { display: block !important; }
+/* Prevent logo flash: html gets data-bktheme immediately (inline script),
+   keep it in sync via applyTheme() so both selectors always agree. */
+html[data-bktheme="light"] .bksh-logo-img--dark  { display: none !important; }
+html[data-bktheme="light"] .bksh-logo-img--light { display: block !important; }
+
+
+.bksh-header-right { display: flex; align-items: center; gap: 14px; }
+.bksh-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--shift-muted);
+}
+.bksh-header-meta strong { color: var(--shift-text2); font-weight: 500; }
+
+
+/* Theme toggle */
+.bksh-theme-toggle {
+  display: flex; align-items: center; gap: 7px;
+  padding: 6px 13px; border-radius: 24px;
+  background: var(--shift-surface2); border: 1px solid var(--shift-border2);
+  color: var(--shift-text2); font-size: 12px; font-weight: 600;
+  cursor: pointer; outline: none;
+  font-family: 'Plus Jakarta Sans',sans-serif;
+}
+.bksh-theme-toggle:hover {
+  border-color: var(--shift-accent); color: var(--shift-accent);
+  background: var(--shift-accent-dim);
+}
+.bksh-theme-toggle-icon { font-size: 14px; line-height: 1; }
+.bksh-theme-toggle-icon svg {
+  width: 14px; height: 14px; display: block;
+  stroke: currentColor; fill: none;
+  stroke-width: 2; stroke-linecap: round;
+}
+
+/* ── Nav ── */
+.bksh-nav {
+  display: flex; gap: 2px; padding: 0 26px;
+  background: var(--shift-nav-bg);
+  border-bottom: 1px solid var(--shift-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow-x: auto; scrollbar-width: none;
+  justify-content: flex-start;
+}
+.bksh-nav::-webkit-scrollbar { display: none; }
+.bksh-nav a {
+  padding: 12px 15px; font-size: 13px; font-weight: 500;
+  color: var(--shift-muted); text-decoration: none;
+  border-bottom: 2px solid transparent; transition: all 0.18s;
+  display: flex; align-items: center; gap: 6px; white-space: nowrap;
+  flex: 0 0 auto;
+}
+.bksh-nav a:hover { color: var(--shift-text); }
+.bksh-nav a.active { color: var(--shift-accent); border-bottom-color: var(--shift-accent); background: var(--shift-nav-active); }
+.bksh-nav a .dashicons { font-size: 15px; width: 15px; height: 15px; }
+
+/* Settings separator */
+.bksh-nav a[href*="bksh-settings"] {
+  margin-left: 30px;
+  padding-left: 14px;
+  position: relative;
+}
+.bksh-nav a[href*="bksh-settings"]::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 20%; height: 60%; width: 1px;
+  background: rgba(255,255,255,0.08);
+}
+
+/* ── Content wrapper ── */
+.bksh-content { padding: 26px 26px 60px; max-width: 1480px; }
+
+/* ── Global SVG icon size guard ── */
+.bksh-wrap svg[aria-hidden="true"] { overflow: visible; flex-shrink: 0; }
+.bksh-stat-icon svg[aria-hidden="true"] { width: 18px !important; height: 18px !important; min-width: 18px !important; min-height: 18px !important; display: block !important; color: var(--shift-accent) !important; stroke: var(--shift-accent) !important; }
+.bksh-card-title svg[aria-hidden="true"],
+.bksh-modal-title svg[aria-hidden="true"] { width: 16px !important; height: 16px !important; min-width: 16px !important; min-height: 16px !important; }
+.bksh-btn svg[aria-hidden="true"] { width: 14px !important; height: 14px !important; min-width: 14px !important; min-height: 14px !important; }
+.bksh-empty svg[aria-hidden="true"] { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; color: var(--shift-border2); }
+.bksh-nav a svg[aria-hidden="true"] { width: 15px !important; height: 15px !important; min-width: 15px !important; min-height: 15px !important; }
+
+/* ── Scrollbars ── */
+.bksh-wrap ::-webkit-scrollbar       { width: 5px; height: 5px; }
+.bksh-wrap ::-webkit-scrollbar-track { background: var(--shift-scroll-track); }
+.bksh-wrap ::-webkit-scrollbar-thumb { background: var(--shift-scroll-thumb); border-radius: 99px; }
+.bksh-wrap ::-webkit-scrollbar-thumb:hover { background: var(--shift-accent-dim); }
+
+/* ── WordPress admin menu accent ── */
+#adminmenu .wp-menu-image.dashicons-shield::before { color: var(--shift-accent) !important; }
+
+/* ── Responsive — Header & Nav ── */
+/* ── Table actions column: fixed width so delete button does not shift ── */
+.bksh-table th:last-child,
+.bksh-table td:last-child { width: 180px; min-width: 180px; }
+.bksh-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: 160px; }
+
+/* ── Hamburger: hidden by default on desktop ── */
+.bksh-nav-hamburger { display: none; }
+
+@media (max-width: 960px) {
+  .bksh-header { padding: 10px 16px !important; }
+  .bksh-header-meta { display: none !important; }
+  .bksh-nav { padding: 0 12px !important; }
+  .bksh-nav a { padding: 10px 11px !important; font-size: 12px !important; gap: 4px !important; }
+  .bksh-content { padding: 16px 16px 60px !important; }
+}
+
+@media (max-width: 780px) {
+  .bksh-theme-toggle #bksh-theme-label { display: none !important; }
+  .bksh-theme-toggle { padding: 6px 9px !important; }
+  .bksh-nav a { padding: 10px 9px !important; font-size: 11.5px !important; }
+}
+
+@media (max-width: 600px) {
+  .bksh-header { padding: 8px 12px !important; }
+  .bksh-logo { gap: 8px !important; }
+  .bksh-content { padding: 12px 12px 60px !important; }
+
+  /* Hamburger button visible */
+  .bksh-nav-hamburger {
+    display: flex;
+    align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 8px; cursor: pointer;
+    background: var(--shift-surface2); border: 1px solid var(--shift-border);
+    color: var(--shift-text); flex-shrink: 0;
+  }
+  .bksh-nav-hamburger svg { width: 18px; height: 18px; pointer-events: none; }
+
+  /* Nav dropdown — attached to .bksh-wrap, not the sticky header */
+  .bksh-nav {
+    max-height: 0 !important;
+    overflow: hidden !important;
+    flex-direction: column !important;
+    position: fixed !important;
+    top: auto !important;
+    left: 0 !important; right: 0 !important;
+    z-index: 99999 !important;
+    padding: 0 8px !important;
+    background: var(--shift-surface) !important;
+    border-bottom: 1px solid var(--shift-border) !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18) !important;
+    gap: 2px !important;
+    transition: max-height 0.28s ease, padding 0.28s ease;
+  }
+  .bksh-nav.is-open {
+    max-height: 80vh !important;
+    padding: 8px !important;
+    overflow-y: auto !important;
+  }
+  .bksh-nav a {
+    flex-direction: row !important; justify-content: flex-start !important;
+    padding: 11px 14px !important; font-size: 13px !important;
+    border-bottom: none !important; border-radius: 8px !important;
+    border-left: 3px solid transparent !important;
+    gap: 10px !important; width: 100% !important;
+  }
+  /* Reset settings separator on mobile — no margin/pseudo-border in dropdown */
+  .bksh-nav a[href*="bksh-settings"] {
+    margin-left: 0 !important;
+    padding-left: 14px !important;
+  }
+  .bksh-nav a[href*="bksh-settings"]::before { display: none !important; }
+  .bksh-nav a.active {
+    border-left-color: var(--shift-accent) !important;
+    background: var(--shift-nav-active) !important;
+  }
+  .bksh-nav a svg[aria-hidden="true"] {
+    width: 16px !important; height: 16px !important;
+    min-width: 16px !important; min-height: 16px !important;
+  }
+
+  /* ── Table: hide unnecessary columns on mobile ── */
+  /* Backups table: show only Label, Type, Status, Actions */
+  .bksh-table th:nth-child(4),  /* Storage */
+  .bksh-table td:nth-child(4),
+  .bksh-table th:nth-child(5),  /* Size */
+  .bksh-table td:nth-child(5),
+  .bksh-table th:nth-child(6),  /* Site URL */
+  .bksh-table td:nth-child(6),
+  .bksh-table th:nth-child(8),  /* Duration (log) */
+  .bksh-table td:nth-child(8) { display: none !important; }
+
+  /* Actions below the row */
+  .bksh-table td:last-child { width: auto !important; min-width: 0 !important; }
+  .bksh-actions { flex-wrap: wrap !important; gap: 4px !important; min-width: 0 !important; }
+
+  /* Backups header controls stack */
+  .bksh-card-header { flex-direction: column !important; align-items: flex-start !important; gap: 12px !important; }
+  .bksh-card-header > div:last-child { flex-wrap: wrap !important; width: 100% !important; }
+  .bksh-card-header .bksh-select,
+  .bksh-card-header .bksh-input { flex: 1 1 140px !important; min-width: 0 !important; }
+  #bksh-start-backup { width: 100% !important; justify-content: center !important; }
+}
+

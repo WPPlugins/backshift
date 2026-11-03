@@ -1,0 +1,12 @@
+/*
+ * BackShift Admin — entry point
+ * Alle stijlen staan in css/parts/
+ */
+
+@import url("parts/tokens.css");
+@import url("parts/base.css");
+@import url("parts/tables.css");
+@import url("parts/components.css");
+@import url("parts/theme-dark.css");
+@import url("parts/theme-light.css");
+@import url("parts/settings.css");

@@ -1,0 +1,480 @@
+/* ══════════════════════════════════════════════════════════════
+   SETTINGS PAGE — Design Improvements
+   Targets:
+   1.  Page canvas — meer contrast en diepte
+   2.  Info-alert — neutraler, minder dominant
+   3.  Danger Zone kaart — subtiele rode tint
+   4.  Destructieve knoppen — ghost-first, solid-on-hover
+   5.  Toggle switches — groter, duidelijker aan/uit
+   6.  Plugin info footer — elevation + betere hiërarchie
+   7.  Sysinfo strip — compactere, duidelijkere leesbaarheid
+   Beide dark én light theme gedekt.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════
+   1. PAGE CANVAS — betere diepte-hiërarchie
+   ══════════════════════════════════════════ */
+
+/* Light: duidelijker verschil tussen canvas en kaart */
+.bksh-wrap[data-bktheme="light"] .bksh-content {
+  background: transparent;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-card {
+  box-shadow:
+    0 0 0 1px rgba(30,41,80,0.07),
+    0 2px 6px rgba(30,41,80,0.06),
+    0 8px 28px rgba(30,41,80,0.08) !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-card:hover {
+  box-shadow:
+    0 0 0 1px rgba(79,110,247,0.12),
+    0 4px 12px rgba(30,41,80,0.08),
+    0 16px 40px rgba(30,41,80,0.10) !important;
+  transform: translateY(-1px);
+}
+
+/* ══════════════════════════════════════════
+   2. INFO-ALERT — neutraler, minder dominant
+   ══════════════════════════════════════════ */
+
+/* Dark: zachter blauw zonder neon-gloed */
+.bksh-alert-info {
+  background: rgba(99,140,255,0.07) !important;
+  border: 1px solid rgba(99,140,255,0.16) !important;
+  color: var(--shift-text2) !important;   /* geen felblauw — subtiele tekst */
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+/* Links in de alert wél blauw houden */
+.bksh-alert-info a,
+.bksh-alert-info strong {
+  color: var(--shift-accent) !important;
+}
+
+/* Light: licht indigo tint, donkere tekst */
+.bksh-wrap[data-bktheme="light"] .bksh-alert-info {
+  background: rgba(79,110,247,0.05) !important;
+  border: 1px solid rgba(79,110,247,0.14) !important;
+  color: #4A5578 !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-alert-info a,
+.bksh-wrap[data-bktheme="light"] .bksh-alert-info strong {
+  color: #3B56D9 !important;
+}
+
+/* Het emoji-icoon iets kleiner/zachter */
+.bksh-alert-info > span:first-child {
+  font-size: 14px;
+  opacity: 0.75;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ══════════════════════════════════════════
+   3. DANGER ZONE KAART — subtiele rode tint
+      Visueel gescheiden van gewone kaarten
+   ══════════════════════════════════════════ */
+
+/* Dark */
+.bksh-card-danger {
+  background: rgba(190,18,60,0.03) !important;
+  border: 1px solid rgba(190,18,60,0.20) !important;
+  box-shadow:
+    0 0 0 1px rgba(190,18,60,0.06),
+    0 4px 16px rgba(0,0,0,0.35) !important;
+}
+.bksh-card-danger .bksh-card-header {
+  background: rgba(190,18,60,0.06) !important;
+  border-bottom: 1px solid rgba(190,18,60,0.14) !important;
+}
+.bksh-card-danger .bksh-card-title {
+  color: var(--shift-danger) !important;
+}
+/* Subtle top accent stripe in danger red */
+.bksh-card-danger::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, #BE123C, #F43F5E);
+  opacity: 0.7;
+  border-radius: var(--shift-radius) var(--shift-radius) 0 0;
+}
+
+/* Light */
+.bksh-wrap[data-bktheme="light"] .bksh-card-danger {
+  background: rgba(190,18,60,0.025) !important;
+  border: 1px solid rgba(190,18,60,0.16) !important;
+  box-shadow:
+    0 0 0 1px rgba(190,18,60,0.06),
+    0 2px 8px rgba(30,41,80,0.06),
+    0 8px 24px rgba(190,18,60,0.04) !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-card-danger .bksh-card-header {
+  background: rgba(190,18,60,0.04) !important;
+  border-bottom: 1px solid rgba(190,18,60,0.10) !important;
+}
+
+/* Danger alert erin ook iets subtieler */
+.bksh-card-danger .bksh-alert-danger {
+  font-size: 12px;
+  padding: 9px 13px;
+}
+
+/* ══════════════════════════════════════════
+   4. DESTRUCTIEVE KNOPPEN — ghost-first
+      Solid pas op hover — minder uitnodigend
+   ══════════════════════════════════════════ */
+
+/* Danger Zone specifieke override: ghost als default */
+.bksh-card-danger .bksh-btn-danger {
+  background: transparent !important;
+  border: 1.5px solid rgba(190,18,60,0.40) !important;
+  color: var(--shift-danger) !important;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: all 0.18s ease !important;
+}
+.bksh-card-danger .bksh-btn-danger:hover {
+  background: var(--shift-danger) !important;
+  border-color: var(--shift-danger) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 12px rgba(190,18,60,0.30) !important;
+  transform: translateY(-1px) !important;
+}
+.bksh-card-danger .bksh-btn-danger:active {
+  transform: translateY(0) !important;
+  box-shadow: none !important;
+}
+
+/* Light: zelfde ghost-first principe */
+.bksh-wrap[data-bktheme="light"] .bksh-card-danger .bksh-btn-danger {
+  background: transparent !important;
+  border: 1.5px solid rgba(190,18,60,0.32) !important;
+  color: #BE123C !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-card-danger .bksh-btn-danger:hover {
+  background: #BE123C !important;
+  border-color: #BE123C !important;
+  color: #fff !important;
+  box-shadow: 0 2px 12px rgba(190,18,60,0.28) !important;
+}
+
+/* Danger-row layout: betere scheiding */
+.bksh-danger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  gap: 16px;
+}
+.bksh-danger-row + .bksh-danger-row {
+  border-top: 1px solid rgba(190,18,60,0.10);
+}
+.bksh-wrap[data-bktheme="light"] .bksh-danger-row + .bksh-danger-row {
+  border-top-color: rgba(190,18,60,0.08);
+}
+.bksh-danger-row-info {
+  flex: 1;
+  min-width: 0;
+}
+.bksh-danger-row-title {
+  font-weight: 600;
+  color: var(--shift-text);
+  font-size: 13.5px;
+  margin-bottom: 2px;
+}
+.bksh-danger-row-desc {
+  font-size: 12px;
+  color: var(--shift-muted);
+  line-height: 1.4;
+}
+
+/* ══════════════════════════════════════════
+   5. TOGGLE SWITCHES — duidelijker aan/uit
+   ══════════════════════════════════════════ */
+
+/* Groter toggle */
+.bksh-toggle {
+  width: 48px !important;
+  height: 26px !important;
+  flex-shrink: 0 !important;
+}
+.bksh-toggle-slider {
+  border-radius: 26px !important;
+  /* Off state: duidelijker grijs met border */
+  background: var(--shift-border2) !important;
+  border: 1.5px solid rgba(255,255,255,0.06) !important;
+  transition: background 0.22s, border-color 0.22s, box-shadow 0.22s !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-toggle-slider {
+  background: rgba(30,41,80,0.14) !important;
+  border: 1.5px solid rgba(30,41,80,0.10) !important;
+}
+.bksh-toggle-slider::before {
+  width: 20px !important;
+  height: 20px !important;
+  left: 2px !important;
+  bottom: 2px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.30), 0 0 0 1px rgba(0,0,0,0.08) !important;
+  transition: transform 0.22s cubic-bezier(0.34,1.26,0.64,1), box-shadow 0.18s !important;
+}
+.bksh-toggle input:checked + .bksh-toggle-slider {
+  background: linear-gradient(135deg, var(--shift-accent), var(--shift-accent2)) !important;
+  border-color: transparent !important;
+  box-shadow: 0 0 0 3px var(--shift-accent-dim) !important;
+}
+.bksh-toggle input:checked + .bksh-toggle-slider::before {
+  transform: translateX(22px) !important;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.25) !important;
+}
+
+/* Toggle row: subtiele hover feedback */
+.bksh-toggle-row {
+  padding: 13px 10px !important;
+  margin: 0 -10px !important;
+  border-radius: var(--shift-radius-sm) !important;
+  transition: background 0.15s !important;
+}
+.bksh-toggle-row:hover {
+  background: var(--shift-accent-dim) !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-toggle-row:hover {
+  background: rgba(79,110,247,0.04) !important;
+}
+.bksh-toggle-row:last-child {
+  border-bottom: none !important;
+}
+
+/* ══════════════════════════════════════════
+   6. PLUGIN INFO FOOTER — betere hiërarchie
+   ══════════════════════════════════════════ */
+
+.bksh-plugin-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 22px;
+}
+  font-size: 15px;
+}
+.bksh-plugin-footer-meta {
+  font-size: 11.5px;
+  color: var(--shift-muted);
+  margin-top: 3px;
+  letter-spacing: 0.01em;
+}
+.bksh-plugin-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* "Rate Plugin" knop: iets prominenter — social proof is marketing */
+.bksh-btn-rate {
+  background: linear-gradient(135deg, #F59E0B, #D97706) !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 2px 10px rgba(245,158,11,0.30) !important;
+  font-weight: 700 !important;
+}
+.bksh-btn-rate:hover {
+  background: linear-gradient(135deg, #FBBF24, #F59E0B) !important;
+  box-shadow: 0 4px 18px rgba(245,158,11,0.40) !important;
+  transform: translateY(-1px) !important;
+  color: #fff !important;
+}
+
+/* Footer card: subtiele scheiding van content */
+.bksh-footer-card {
+  margin-top: 8px;
+  border-top: 2px solid var(--shift-border) !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-footer-card {
+  background: #F7F8FC !important;
+  border: 1px solid rgba(30,41,80,0.08) !important;
+  border-top: 2px solid rgba(79,110,247,0.12) !important;
+}
+
+/* ══════════════════════════════════════════
+   7. SYSINFO STRIP — compacter & leesbaarder
+   ══════════════════════════════════════════ */
+
+.bksh-sysinfo-item {
+  transition: background 0.15s, border-color 0.15s;
+}
+.bksh-sysinfo-item:hover {
+  border-color: var(--shift-accent-dim) !important;
+  background: var(--shift-accent-dim) !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-sysinfo-item:hover {
+  border-color: rgba(79,110,247,0.14) !important;
+  background: rgba(79,110,247,0.04) !important;
+}
+.bksh-sysinfo-val.ok   { color: var(--shift-success) !important; font-weight: 600; }
+.bksh-sysinfo-val.bad  { color: var(--shift-danger)  !important; font-weight: 600; }
+.bksh-sysinfo-val.warn { color: var(--shift-warning) !important; font-weight: 600; }
+
+/* ══════════════════════════════════════════
+   8b. DASHBOARD — Run Backup Now blauw (= primary) i.p.v. groen
+   ══════════════════════════════════════════ */
+.bksh-wrap[data-bktheme="light"] #bksh-start-backup.bksh-btn-success {
+  background: linear-gradient(135deg, #5078F5 0%, #3B56D9 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 1px 2px rgba(30,41,80,0.14), 0 2px 8px rgba(79,110,247,0.28) !important;
+}
+.bksh-wrap[data-bktheme="light"] #bksh-start-backup.bksh-btn-success:hover {
+  background: linear-gradient(135deg, #6088F8 0%, #4F6EF7 100%) !important;
+  box-shadow: 0 2px 4px rgba(30,41,80,0.14), 0 4px 16px rgba(79,110,247,0.34) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ══════════════════════════════════════════
+   8. SAVE KNOPPEN — visueel gewicht per sectie
+   ══════════════════════════════════════════ */
+
+/* Save knoppen in settings vormen altijd de primaire actie van hun kaart */
+.bksh-card .bksh-btn-primary {
+  margin-top: 4px;
+  padding: 9px 20px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+/* Light: iets rijker blauw */
+.bksh-wrap[data-bktheme="light"] .bksh-card .bksh-btn-primary {
+  box-shadow:
+    0 1px 2px rgba(30,41,80,0.12),
+    0 3px 10px rgba(79,110,247,0.24) !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-card .bksh-btn-primary:hover {
+  box-shadow:
+    0 2px 4px rgba(30,41,80,0.12),
+    0 6px 20px rgba(79,110,247,0.32) !important;
+}
+
+/* ══════════════════════════════════════════
+   9. DASHBOARD — Welcome title & beschrijving
+   ══════════════════════════════════════════ */
+
+/* "BackShift" in de titel: light-mode indigo i.p.v. dark-blue gradient */
+.bksh-wrap[data-bktheme="light"] .bksh-quick-title .bksh-grad-text {
+  background: linear-gradient(130deg, #4F6EF7 0%, #7C5CFF 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* "Welcome to" tekst: iets donkerder dan nu */
+.bksh-wrap[data-bktheme="light"] .bksh-quick-title {
+  color: #0F1629 !important;
+}
+
+/* Ondertitel: leesbaar donkergrijs */
+.bksh-wrap[data-bktheme="light"] .bksh-quick-desc {
+  color: #4A5578 !important;
+}
+
+/* ══════════════════════════════════════════
+   10. DASHBOARD — "Skip uploads" label leesbaar
+   ══════════════════════════════════════════ */
+
+.bksh-wrap[data-bktheme="light"] .bksh-quick-controls span[style*="vault-muted"] {
+  color: #2D3A5C !important;
+}
+/* Fallback: alle kleine labels in de quick-controls strip */
+.bksh-wrap[data-bktheme="light"] .bksh-quick-controls > span,
+.bksh-wrap[data-bktheme="light"] .bksh-quick-controls label {
+  color: #2D3A5C !important;
+}
+
+/* ══════════════════════════════════════════
+   11. NAV-BAR — iets donkerder canvas + donkerdere tekst
+   ══════════════════════════════════════════ */
+
+.bksh-wrap[data-bktheme="light"] .bksh-nav {
+  background: #F0F2F9 !important;
+  border-bottom: 1px solid rgba(30,41,80,0.11) !important;
+}
+
+/* Inactieve links: donkerder dan huidige #6B7A99 */
+.bksh-wrap[data-bktheme="light"] .bksh-nav a {
+  color: #3D4E72 !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-nav a:hover {
+  color: #0F1629 !important;
+  background: rgba(30,41,80,0.06) !important;
+}
+
+/* Danger-row knoppen: vaste gelijke breedte */
+.bksh-danger-row .bksh-btn-danger.bksh-btn-sm,
+.bksh-danger-row .bksh-btn-warning.bksh-btn-sm {
+  width: 110px !important;
+  min-width: 110px !important;
+  max-width: 110px !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+/* ══════════════════════════════════════════
+   12. FREE VS PRO TABLE — font colours (dark + light)
+   ══════════════════════════════════════════ */
+
+/* --- thead cells --- */
+.bksh-pro-th {
+  color: var(--shift-text) !important;
+}
+.bksh-pro-th-pro {
+  color: #fff !important;
+}
+
+/* --- section separator rows --- */
+.bksh-pro-section td {
+  color: var(--shift-text2) !important;
+}
+
+/* --- body cells --- */
+.bksh-pro-td {
+  color: var(--shift-muted) !important;
+}
+
+/* --- alternating row backgrounds --- */
+.bksh-pro-row-odd {
+  background: var(--shift-surface2) !important;
+}
+.bksh-pro-row-even {
+  background: var(--shift-surface) !important;
+}
+
+/* --- Pro column highlight --- */
+.bksh-pro-col {
+  background: rgba(99, 140, 255, 0.06) !important;
+}
+
+/* --- ✕ (no) mark --- */
+.bksh-pro-no {
+  color: var(--shift-muted) !important;
+}
+
+/* Light-mode overrides */
+.bksh-wrap[data-bktheme="light"] .bksh-pro-th {
+  color: #0F1629 !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-pro-section td {
+  color: #3D4E72 !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-pro-td {
+  color: var(--shift-muted) !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-pro-row-odd {
+  background: #F4F5FB !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-pro-row-even {
+  background: #FFFFFF !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-pro-col {
+  background: rgba(79, 110, 247, 0.05) !important;
+}
+.bksh-wrap[data-bktheme="light"] .bksh-pro-no {
+  color: #8896B3 !important;
+}

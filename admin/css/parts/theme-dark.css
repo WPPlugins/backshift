@@ -1,0 +1,121 @@
+/* ══════════════════════════════════════════
+   DARK THEME — Website Design System Port
+   Matches BackShift website: animated grid,
+   orb glows, gradient text, enhanced cards,
+   buttons, nav and stat cards in dark mode.
+   ══════════════════════════════════════════ */
+
+/* ── Animated grid background ── */
+.bksh-wrap[data-bktheme="dark"] {
+  background-image:
+    linear-gradient(rgba(99,140,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,140,255,.045) 1px, transparent 1px) !important;
+  background-size: 48px 48px !important;
+  background-color: var(--shift-bg) !important;
+  background-attachment: fixed !important;
+  position: relative;
+}
+/* Radial fade mask */
+.bksh-wrap[data-bktheme="dark"]::before {
+  content: '';
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse 90% 70% at 50% 30%, transparent 40%, var(--shift-bg) 100%);
+  pointer-events: none; z-index: 0;
+}
+/* Orb A — blue, top-left */
+.bksh-wrap[data-bktheme="dark"]::after {
+  content: '';
+  position: fixed;
+  width: 600px; height: 600px;
+  top: -120px; left: -180px;
+  background: #3050d0;
+  opacity: .13; border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none; z-index: 0;
+}
+/* All direct children above background layer */
+.bksh-wrap[data-bktheme="dark"] .bksh-header,
+.bksh-wrap[data-bktheme="dark"] .bksh-nav,
+.bksh-wrap[data-bktheme="dark"] .bksh-content { position: relative; z-index: 1; }
+
+/* ── Gradient text ── */
+.bksh-wrap[data-bktheme="dark"] .bksh-grad-text {
+  background: linear-gradient(130deg, #638CFF 10%, #a78bfa 55%, #23D18B 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+/* ── Enhanced stat cards ── */
+.bksh-wrap[data-bktheme="dark"] .bksh-stat-card {
+  background: var(--shift-surface) !important;
+  border: 1px solid rgba(99,140,255,.12) !important;
+  position: relative; overflow: hidden;
+}
+.bksh-wrap[data-bktheme="dark"] .bksh-stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #638CFF, #23D18B); opacity: .8; }
+.bksh-wrap[data-bktheme="dark"] .bksh-stat-card::after { content: ''; position: absolute; right: -20px; bottom: -20px; width: 90px; height: 90px; background: radial-gradient(circle, rgba(99,140,255,.08) 0%, transparent 70%); pointer-events: none; }
+.bksh-wrap[data-bktheme="dark"] .bksh-stat-card:hover { border-color: rgba(99,140,255,.30) !important; box-shadow: 0 16px 48px rgba(0,0,0,.35), 0 0 0 1px rgba(99,140,255,.15) !important; transform: translateY(-3px); }
+.bksh-wrap[data-bktheme="dark"] .bksh-stat-value { font-weight: 800 !important; letter-spacing: -.03em; }
+
+/* ── Enhanced content cards ── */
+.bksh-wrap[data-bktheme="dark"] .bksh-card {
+  background: var(--shift-surface) !important;
+  border: 1px solid rgba(255,255,255,.06) !important;
+  position: relative; overflow: hidden;
+  transition: all .22s ease !important;
+}
+.bksh-wrap[data-bktheme="dark"] .bksh-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(99,140,255,.06), transparent); opacity: 0; transition: opacity .22s; pointer-events: none; }
+.bksh-wrap[data-bktheme="dark"] .bksh-card:hover { border-color: rgba(99,140,255,.22) !important; transform: translateY(-2px); box-shadow: 0 16px 48px rgba(0,0,0,.35), 0 0 0 1px rgba(99,140,255,.12) !important; }
+.bksh-wrap[data-bktheme="dark"] .bksh-card:hover::after { opacity: 1; }
+
+/* ── Quick-start panel ── */
+.bksh-wrap[data-bktheme="dark"] .bksh-quick-start {
+  background: linear-gradient(155deg, #172240, #111C30) !important;
+  border: 1px solid rgba(99,140,255,.22) !important;
+  box-shadow: 0 0 0 1px rgba(99,140,255,.1), 0 24px 60px rgba(99,140,255,.08) !important;
+  position: relative; overflow: hidden;
+}
+.bksh-wrap[data-bktheme="dark"] .bksh-quick-start::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(99,140,255,.12), transparent) !important; pointer-events: none; }
+.bksh-wrap[data-bktheme="dark"] .bksh-quick-start::after  { content: ''; position: absolute; right: -80px; bottom: -80px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(35,209,139,.08) 0%, transparent 65%) !important; pointer-events: none; }
+.bksh-wrap[data-bktheme="dark"] .bksh-quick-title { font-size: 22px !important; font-weight: 800 !important; letter-spacing: -.03em; }
+.bksh-wrap[data-bktheme="dark"] .bksh-quick-title span { color: #638CFF !important; }
+
+/* ── Enhanced header ── */
+.bksh-wrap[data-bktheme="dark"] .bksh-header {
+  background: rgba(8,13,24,.92) !important;
+  backdrop-filter: blur(22px) !important;
+  -webkit-backdrop-filter: blur(22px) !important;
+  border-bottom: 1px solid rgba(255,255,255,.05) !important;
+}
+
+/* ── Nav ── */
+.bksh-wrap[data-bktheme="dark"] .bksh-nav { background: rgba(8,13,24,.88) !important; border-bottom: 1px solid rgba(255,255,255,.05) !important; backdrop-filter: blur(16px) !important; }
+.bksh-wrap[data-bktheme="dark"] .bksh-nav a { color: var(--shift-muted) !important; }
+.bksh-wrap[data-bktheme="dark"] .bksh-nav a:hover { color: var(--shift-text) !important; background: rgba(255,255,255,.05) !important; border-bottom-color: transparent !important; }
+.bksh-wrap[data-bktheme="dark"] .bksh-nav a.active { color: #638CFF !important; border-bottom-color: #638CFF !important; background: rgba(99,140,255,.08) !important; }
+
+/* ── Primary button ── */
+.bksh-wrap[data-bktheme="dark"] .bksh-btn-primary { background: linear-gradient(135deg, #638CFF, #7C5CFF) !important; box-shadow: 0 4px 24px rgba(99,140,255,.35) !important; color: #fff !important; border-radius: 10px !important; }
+.bksh-wrap[data-bktheme="dark"] .bksh-btn-primary:hover { transform: translateY(-2px) !important; box-shadow: 0 8px 36px rgba(99,140,255,.5) !important; }
+
+/* ── Green action button ── */
+.bksh-wrap[data-bktheme="dark"] .bksh-btn-success { background: linear-gradient(135deg, #23D18B, #1aab70) !important; color: #fff !important; border: none !important; box-shadow: 0 4px 20px rgba(35,209,139,.3) !important; }
+.bksh-wrap[data-bktheme="dark"] .bksh-btn-success:hover { transform: translateY(-2px) !important; box-shadow: 0 8px 30px rgba(35,209,139,.45) !important; }
+
+/* ── Secondary/ghost button ── */
+.bksh-wrap[data-bktheme="dark"] .bksh-btn-secondary { background: var(--shift-surface2) !important; border: 1px solid var(--shift-border2) !important; color: var(--shift-text) !important; }
+.bksh-wrap[data-bktheme="dark"] .bksh-btn-secondary:hover { background: var(--shift-accent-dim) !important; border-color: var(--shift-accent) !important; color: var(--shift-accent) !important; }
+
+/* ── Status badges (enhanced) ── */
+.bksh-wrap[data-bktheme="dark"] .bksh-badge { font-size: 10px !important; font-weight: 700 !important; padding: 3px 9px !important; border-radius: 4px !important; text-transform: uppercase; letter-spacing: .04em; }
+.bksh-wrap[data-bktheme="dark"] .badge-completed, .bksh-wrap[data-bktheme="dark"] .badge-success { background: rgba(35,209,139,.10) !important; color: var(--shift-success) !important; border: 1px solid rgba(35,209,139,.20) !important; }
+.bksh-wrap[data-bktheme="dark"] .badge-running, .bksh-wrap[data-bktheme="dark"] .badge-pending   { background: rgba(251,191,36,.10) !important; color: var(--shift-warning) !important; border: 1px solid rgba(251,191,36,.20) !important; }
+.bksh-wrap[data-bktheme="dark"] .badge-failed, .bksh-wrap[data-bktheme="dark"] .badge-error      { background: rgba(245,101,101,.10) !important; color: var(--shift-danger) !important; border: 1px solid rgba(245,101,101,.20) !important; }
+
+/* ── Progress bar ── */
+.bksh-wrap[data-bktheme="dark"] .bksh-progress-fill { background: var(--shift-progress-fill) !important; border-radius: 3px !important; }
+.bksh-wrap[data-bktheme="dark"] .bksh-progress-bar  { background: var(--shift-progress-bg) !important; border-radius: 3px !important; height: 5px !important; overflow: hidden; }
+
+/* ── Table rows ── */
+.bksh-wrap[data-bktheme="dark"] .bksh-table tr:hover td { background: var(--shift-row-hover) !important; }
+.bksh-wrap[data-bktheme="dark"] .bksh-table th { font-size: 10px !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: .06em; color: #64748b !important; border-bottom: 1px solid rgba(15,23,42,.08) !important; }
+.bksh-wrap[data-bktheme="dark"] .bksh-table td { border-bottom: 1px solid var(--shift-border) !important; color: var(--shift-text) !important; font-size: 13px; }
+

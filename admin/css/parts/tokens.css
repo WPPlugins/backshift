@@ -1,0 +1,114 @@
+/* BackShift — Admin Styles v3 — Bundled */
+
+/* Fonts: system-ui stack — no external requests, GDPR-safe, fast.
+   Plus Jakarta Sans / DM Mono are used when installed locally on the OS;
+   otherwise the closest system equivalent is used. */
+
+/* ══════════════════════════════════════════
+   TOKENS — CSS Custom Properties
+   Dark theme (default) + Light theme overrides
+   ══════════════════════════════════════════ */
+
+/* ── DARK THEME (default) ── */
+:root,
+[data-bktheme="dark"],
+.bksh-wrap[data-bktheme="dark"] {
+  --shift-bg:          #080D18;
+  --shift-bg-mesh:     radial-gradient(ellipse 80% 60% at 10% -10%, rgba(99,140,255,0.10) 0%, transparent 55%),
+                       radial-gradient(ellipse 60% 50% at 90% 110%, rgba(35,209,139,0.07) 0%, transparent 55%),
+                       #080D18;
+  --shift-surface:     #111C30;
+  --shift-surface2:    #0D1525;
+  --shift-surface3:    #172240;
+  --shift-glass:       rgba(13,21,37,0.88);
+  --shift-border:      rgba(99,140,255,0.12);
+  --shift-border2:     rgba(255,255,255,0.06);
+  --shift-accent:      #638CFF;
+  --shift-accent2:     #23D18B;
+  --shift-accent3:     #a78bfa;
+  --shift-accent-dim:  rgba(99,140,255,0.10);
+  --shift-accent-glow: 0 0 32px rgba(99,140,255,0.28);
+  --shift-violet-dim:  rgba(167,139,250,0.10);
+  --shift-success:     #23D18B;
+  --shift-warning:     #F5A623;
+  --shift-danger:      #F56565;
+  --shift-info:        #638CFF;
+  --shift-text:        #E8F0FF;
+  --shift-text2:       #7A90BC;
+  --shift-muted:       #7A90BC;
+  --shift-radius:      13px;
+  --shift-radius-sm:   10px;
+  --shift-radius-xs:   6px;
+  --shift-shadow:      0 20px 60px rgba(0,0,0,0.65), 0 4px 16px rgba(0,0,0,0.45);
+  --shift-shadow-sm:   0 8px 24px rgba(0,0,0,0.4);
+  --shift-shadow-card: 0 2px 12px rgba(0,0,0,0.5);
+  --shift-header-bg:   rgba(8,13,24,0.95);
+  --shift-nav-bg:      rgba(8,13,24,0.92);
+  --shift-nav-active:  rgba(99,140,255,0.08);
+  --shift-row-hover:   rgba(255,255,255,0.025);
+  --shift-row-stripe:  rgba(255,255,255,0.015);
+  --shift-progress-bg: rgba(255,255,255,0.06);
+  --shift-progress-fill: linear-gradient(90deg, #638CFF, #23D18B);
+  --shift-scroll-thumb: rgba(99,140,255,0.18);
+  --shift-scroll-track: transparent;
+  --shift-input-bg:    rgba(255,255,255,0.04);
+  --shift-input-border: rgba(99,140,255,0.15);
+  --shift-select-bg:   #111C30;
+  --shift-code-bg:     #060b14;
+  --shift-code-fg:     #6efabc;
+  --shift-badge-full:  rgba(99,140,255,0.12);  --shift-badge-full-c:  #638CFF;
+  --shift-badge-db:    rgba(167,139,250,0.14); --shift-badge-db-c:    #a78bfa;
+  --shift-badge-files: rgba(35,209,139,0.12);  --shift-badge-files-c: #23D18B;
+}
+
+/* ── LIGHT THEME — v4 Enterprise SaaS ── */
+/* html[data-bktheme] is set by an inline blocking script in <head> to prevent FOUC */
+html[data-bktheme="light"],
+[data-bktheme="light"],
+.bksh-wrap[data-bktheme="light"] {
+  --shift-bg:           #DDE1ED;
+  --shift-bg-mesh:      #DDE1ED;
+  --shift-surface:      #FFFFFF;
+  --shift-surface2:     #F0F2F8;
+  --shift-surface3:     #E4E7F0;
+  --shift-glass:        rgba(255,255,255,0.97);
+  --shift-border:       rgba(30,41,80,0.10);
+  --shift-border2:      rgba(30,41,80,0.18);
+  --shift-accent:       #4F6EF7;
+  --shift-accent2:      #0D9488;
+  --shift-accent3:      #7C5CFF;
+  --shift-accent-dim:   rgba(79,110,247,0.10);
+  --shift-accent-glow:  0 0 0 3px rgba(79,110,247,0.14);
+  --shift-violet-dim:   rgba(124,92,255,0.07);
+  --shift-success:      #0F766E;
+  --shift-warning:      #B45309;
+  --shift-danger:       #BE123C;
+  --shift-info:         #4F6EF7;
+  --shift-text:         #0F1629;
+  --shift-text2:        #2D3A5C;
+  --shift-muted:        #8896B3;
+  --shift-shadow:       0 0 0 1px rgba(30,41,80,0.10), 0 8px 32px rgba(30,41,80,0.10);
+  --shift-shadow-sm:    0 0 0 1px rgba(30,41,80,0.10), 0 4px 20px rgba(30,41,80,0.10);
+  --shift-shadow-card:  0 2px 8px rgba(30,41,80,0.10), 0 8px 24px rgba(30,41,80,0.10);
+  --shift-header-bg:    #FFFFFF;
+  --shift-nav-bg:       #FFFFFF;
+  --shift-nav-active:   rgba(79,110,247,0.07);
+  --shift-row-hover:    rgba(79,110,247,0.04);
+  --shift-row-stripe:   rgba(30,41,80,0.018);
+  --shift-progress-bg:  rgba(30,41,80,0.07);
+  --shift-progress-fill: linear-gradient(90deg, #4F6EF7, #0D9488);
+  --shift-scroll-thumb: rgba(30,41,80,0.16);
+  --shift-scroll-track: transparent;
+  --shift-input-bg:     #FFFFFF;
+  --shift-input-border: rgba(30,41,80,0.18);
+  --shift-select-bg:    #FFFFFF;
+  --shift-code-bg:      #F1F5F9;
+  --shift-code-fg:      #0F766E;
+  --shift-badge-full:   rgba(79,110,247,0.09);  --shift-badge-full-c:   #3B56D9;
+  --shift-badge-db:     rgba(124,92,255,0.09);  --shift-badge-db-c:     #6540D9;
+  --shift-badge-files:  rgba(13,148,136,0.09);  --shift-badge-files-c:  #0D9488;
+}
+
+/* ── FOUC preventie — thema al op <html> gezet via inline script in <head> ── */
+html[data-bksh-theme="light"] .bksh-wrap:not([data-bktheme]) { background: var(--shift-bg, #F4F6FB); }
+html[data-bksh-theme="dark"]  .bksh-wrap:not([data-bktheme]) { background: var(--shift-bg, #0D1117); }

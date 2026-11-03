@@ -1,0 +1,133 @@
+/* ══════════════════════════════════════════
+   MOBILE CARDS v3 — per table specific
+   ══════════════════════════════════════════ */
+
+/* ── Shared card style for all tables ── */
+@media (max-width: 600px) {
+  .bksh-table thead { display: none !important; }
+
+  .bksh-table tbody tr {
+    display: block !important;
+    background: var(--shift-surface) !important;
+    border: 1px solid var(--shift-border) !important;
+    border-radius: 12px !important;
+    margin-bottom: 10px !important;
+    padding: 12px 14px !important;
+    box-shadow: 0 2px 8px rgba(30,41,80,0.06) !important;
+  }
+
+  /* All td's hidden by default */
+  .bksh-table tbody td { display: none !important; padding: 0 !important; border: none !important; background: none !important; }
+
+  /* Actions always visible at the bottom */
+  .bksh-table tbody td:last-child {
+    display: block !important;
+    border-top: 1px solid var(--shift-border) !important;
+    padding-top: 10px !important;
+    margin-top: 8px !important;
+  }
+  .bksh-table tbody td:last-child .bksh-actions {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  /* Left group: restore + log grow together */
+  .bksh-table tbody td:last-child .bksh-actions .bksh-btn:not(.bksh-btn-danger) {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    height: 36px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    padding: 0 10px !important;
+  }
+  /* Delete stays compact icon-only on the right */
+  .bksh-table tbody td:last-child .bksh-actions .bksh-btn-danger {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    justify-content: center !important;
+  }
+}
+
+/* ── BACKUPS table: 9 kolommen
+   1=# 2=Label 3=Type 4=Storage 5=Size 6=SiteURL 7=Status 8=Created 9=Actions ── */
+@media (max-width: 600px) {
+  .bksh-table-backups tbody td:nth-child(2) { display: block !important; font-weight: 700 !important; font-size: 14px !important; margin-bottom: 8px !important; }
+  .bksh-table-backups tbody td:nth-child(3),
+  .bksh-table-backups tbody td:nth-child(7) { display: inline-block !important; margin-right: 6px !important; margin-bottom: 8px !important; vertical-align: middle !important; }
+  .bksh-table-backups tbody td:nth-child(8) { display: block !important; font-size: 11px !important; color: var(--shift-muted) !important; margin-bottom: 4px !important; }
+
+  /* Knopkleuren */
+  .bksh-table-backups .bksh-modal-open[data-modal="bksh-restore-modal"] { background: rgba(13,148,136,0.10) !important; border: 1px solid rgba(13,148,136,0.30) !important; color: #0F766E !important; flex: 0 0 42px !important; }
+  .bksh-table-backups .bksh-btn[title*="zip"]      { background: rgba(79,110,247,0.10) !important; border: 1px solid rgba(79,110,247,0.28) !important; color: #3B56D9 !important; flex: 1 1 auto !important; }
+  .bksh-table-backups .bksh-btn[title*="nstaller"] { background: rgba(124,92,255,0.10) !important; border: 1px solid rgba(124,92,255,0.28) !important; color: #6540D9 !important; flex: 1 1 auto !important; }
+  .bksh-table-backups .bksh-btn[title*="igrate"]   { background: rgba(6,182,212,0.10) !important;  border: 1px solid rgba(6,182,212,0.28) !important;  color: #0E7490 !important; flex: 1 1 auto !important; }
+  .bksh-table-backups .bksh-btn-danger             { background: rgba(239,68,68,0.08) !important;  border: 1px solid rgba(239,68,68,0.22) !important;  color: #DC2626 !important; flex: 0 0 42px !important; min-width: 42px !important; max-width: 42px !important; }
+  .bksh-table-backups .bksh-btn-danger:hover       { background: #EF4444 !important; color: #fff !important; }
+  /* Row with delete: actions wrap, delete always last and stays compact */
+  .bksh-table-backups .bksh-actions                { flex-wrap: wrap !important; align-items: center !important; }
+  .bksh-table-backups td:last-child .bksh-btn:not(.bksh-btn-danger) { flex: 1 1 auto !important; }
+}
+
+/* ── LOG table: 9 kolommen
+   1=# 2=Label 3=Type 4=Storage 5=Size 6=SiteURL 7=Status 8=Started 9=Duration 10=Actions ── */
+@media (max-width: 600px) {
+  .bksh-table-log tbody td:nth-child(2) { display: block !important; font-weight: 700 !important; font-size: 14px !important; margin-bottom: 8px !important; }
+  .bksh-table-log tbody td:nth-child(3),
+  .bksh-table-log tbody td:nth-child(7) { display: inline-block !important; margin-right: 6px !important; margin-bottom: 8px !important; vertical-align: middle !important; }
+  .bksh-table-log tbody td:nth-child(8) { display: block !important; font-size: 11px !important; color: var(--shift-muted) !important; margin-bottom: 4px !important; }
+
+  /* Knopkleuren */
+  .bksh-table-log .bksh-modal-open[data-modal="bksh-restore-modal"] { background: rgba(13,148,136,0.10) !important; border: 1px solid rgba(13,148,136,0.30) !important; color: #0F766E !important; flex: 0 0 42px !important; }
+  .bksh-table-log .bksh-view-log  { background: rgba(79,110,247,0.10) !important; border: 1px solid rgba(79,110,247,0.28) !important; color: #3B56D9 !important; flex: 1 1 auto !important; }
+  .bksh-table-log .bksh-btn-danger { background: rgba(239,68,68,0.08) !important; border: 1px solid rgba(239,68,68,0.22) !important; color: #DC2626 !important; flex: 0 0 42px !important; min-width: 42px !important; max-width: 42px !important; padding: 0 !important; }
+  .bksh-table-log .bksh-btn-danger:hover { background: #EF4444 !important; color: #fff !important; }
+}
+
+/* ── RESTORE table: 5 kolommen
+   1=Label 2=Type 3=Size 4=Date 5=Actions ── */
+@media (max-width: 600px) {
+  .bksh-table-restore tbody td:nth-child(1) { display: block !important; font-weight: 700 !important; font-size: 14px !important; margin-bottom: 8px !important; }
+  .bksh-table-restore tbody td:nth-child(2) { display: inline-block !important; margin-right: 6px !important; margin-bottom: 8px !important; vertical-align: middle !important; }
+  .bksh-table-restore tbody td:nth-child(3),
+  .bksh-table-restore tbody td:nth-child(4) { display: inline-block !important; font-size: 11px !important; color: var(--shift-muted) !important; margin-right: 10px !important; margin-bottom: 4px !important; vertical-align: middle !important; }
+
+  /* Restore button: full width, teal */
+  .bksh-table-restore .bksh-restore-btn {
+    width: 100% !important; justify-content: center !important;
+    height: 38px !important; font-size: 13px !important; font-weight: 600 !important;
+    background: rgba(13,148,136,0.10) !important;
+    border: 1px solid rgba(13,148,136,0.30) !important;
+    color: #0F766E !important; border-radius: 9px !important;
+  }
+  .bksh-table-restore .bksh-restore-btn:hover { background: #0D9488 !important; color: #fff !important; border-color: #0D9488 !important; }
+}
+
+/* ── Dashboard Recent Backups table — 5 columns: Label Type Size Status Date ── */
+@media (max-width: 600px) {
+  /* Reset generic bksh-table-backups rules for the dashboard variant */
+  .bksh-table-dashboard tbody td:nth-child(4),
+  .bksh-table-dashboard tbody td:nth-child(5),
+  .bksh-table-dashboard tbody td:nth-child(6),
+  .bksh-table-dashboard tbody td:nth-child(8) { display: revert !important; }
+
+  /* Label (1): bold, full width */
+  .bksh-table-dashboard tbody td:nth-child(1) { display: block !important; font-weight: 700 !important; font-size: 13px !important; margin-bottom: 6px !important; }
+  /* Type (2) + Status (4): side by side as badges */
+  .bksh-table-dashboard tbody td:nth-child(2),
+  .bksh-table-dashboard tbody td:nth-child(4) { display: inline-block !important; margin-right: 6px !important; margin-bottom: 6px !important; vertical-align: middle !important; }
+  /* Size (3) + Date (5): small, muted color */
+  .bksh-table-dashboard tbody td:nth-child(3),
+  .bksh-table-dashboard tbody td:nth-child(5) { display: inline-block !important; font-size: 11px !important; color: var(--shift-muted) !important; margin-right: 8px !important; margin-bottom: 4px !important; vertical-align: middle !important; }
+  /* No actions column — hide the last-child override from the generic style */
+  .bksh-table-dashboard tbody td:last-child { display: inline-block !important; border-top: none !important; padding-top: 0 !important; margin-top: 0 !important; }
+}
+

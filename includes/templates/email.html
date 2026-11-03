@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>BackShift Notification</title>
+</head>
+<body style="margin:0;padding:0;background:#0d1017;font-family:Arial,sans-serif">
+  <div style="max-width:600px;margin:32px auto;padding:0 16px">
+    <div style="background:#131720;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.08)">
+
+      <!-- Header -->
+      <div style="background:linear-gradient(135deg,rgba(0,212,255,0.12),rgba(124,58,237,0.12));padding:24px 28px;border-bottom:1px solid rgba(255,255,255,0.07)">
+        <img src="{{LOGO_URL}}" width="320" height="96" alt="BackShift" style="display:block;margin-bottom:10px;max-width:100%">
+        <div style="font-size:12px;color:#4a5470">{{SITE_NAME}} &middot; <a href="{{SITE_URL}}" style="color:#4a5470;text-decoration:none">{{SITE_URL}}</a></div>
+      </div>
+
+      <!-- Status banner -->
+      <div style="padding:18px 28px;border-bottom:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.02)">
+        <table style="border-collapse:collapse"><tr>
+          <td style="vertical-align:middle">
+            <span style="display:inline-block;padding:4px 13px;border-radius:20px;background:{{STATUS_COLOR}}22;color:{{STATUS_COLOR}};border:1px solid {{STATUS_COLOR}}55;font-size:11px;font-weight:700;letter-spacing:.07em;font-family:monospace">{{STATUS_LABEL}}</span>
+          </td>
+          <td style="padding-left:12px;vertical-align:middle">
+            <span style="color:#e8edf8;font-size:16px;font-weight:600">{{LABEL}}</span>
+          </td>
+        </tr></table>
+      </div>
+
+      <!-- Details grid -->
+      <div style="padding:22px 28px;border-bottom:1px solid rgba(255,255,255,0.07)">
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <tr>
+            <td style="padding:6px 0;color:#4a5470;width:120px">Backup ID</td>
+            <td style="color:#6b7a9e;font-family:monospace;font-size:11px;word-break:break-all">{{BACKUP_ID}}</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 0;color:#4a5470">Type</td>
+            <td style="color:#e8edf8;font-weight:700">{{TYPE}}</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 0;color:#4a5470">Storage</td>
+            <td style="color:#e8edf8">{{STORAGE}}</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 0;color:#4a5470">Size</td>
+            <td style="color:#fbbf24;font-weight:700">{{SIZE}}</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 0;color:#4a5470">Duration</td>
+            <td style="color:#8b97b5;font-family:monospace;font-size:12px">{{DURATION}}</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 0;color:#4a5470">Started</td>
+            <td style="color:#8b97b5;font-family:monospace;font-size:12px">{{STARTED}}</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 0;color:#4a5470">Finished</td>
+            <td style="color:#8b97b5;font-family:monospace;font-size:12px">{{FINISHED}}</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Log excerpt -->
+      {{LOG_EXCERPT}}
+
+      <!-- CTA -->
+      <div style="padding:24px 28px;text-align:center">
+        <a href="{{ADMIN_URL}}" style="display:inline-block;padding:11px 26px;background:linear-gradient(135deg,#00d4ff,#0098c4);color:#02111a;border-radius:10px;font-weight:700;font-size:13px;text-decoration:none;letter-spacing:.02em">
+          View Backup Dashboard &rarr;
+        </a>
+        <div style="margin-top:16px;font-size:11px;color:#3a4460;line-height:1.6">
+          BackShift &middot; You are receiving this because email notifications are enabled in Settings.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+.bksh-health-score-row {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+@media (max-width: 560px) { .bksh-health-score-row { grid-template-columns: 1fr; } }
+.bksh-health-ring-wrap { position: relative; width: 140px; height: 140px; flex-shrink: 0; }
+.bksh-health-ring-label {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; pointer-events: none;
+}
+.bksh-health-score-num   { font-size: 32px; font-weight: 500; color: var(--shift-text); line-height: 1; }
+.bksh-health-score-denom { font-size: 11px; color: var(--shift-muted); }
+.bksh-health-grade-col   { display: flex; flex-direction: column; gap: 10px; }
+.bksh-health-grade-pill  {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 500;
+}
+.bksh-health-grade-meta  { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--shift-muted); line-height: 1.4; }
+.bksh-health-grade-meta strong { font-size: 14px; font-weight: 500; color: var(--shift-text); }
+.bksh-health-legend      { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--shift-muted); flex-wrap: wrap; }
+.bksh-health-legend-dot  { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.bksh-health-checks      { display: flex; flex-direction: column; gap: 6px; }
+.bksh-health-check-item  {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 11px; background: var(--shift-surface2); border-radius: 7px;
+}
+.bksh-hc-left  { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--shift-text); }
+.bksh-hc-dot   { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.bksh-hc-dot-ok   { background: #1D9E75; }
+.bksh-hc-dot-warn { background: #EF9F27; }
+.bksh-hc-dot-bad  { background: #E24B4A; }
+.bksh-hc-badge    { font-size: 10px; padding: 2px 9px; border-radius: 20px; font-weight: 500; white-space: nowrap; min-width: 90px; text-align: center; display: inline-block; }
+.bksh-hc-badge-ok   { background: #EAF3DE; color: #3B6D11; }
+.bksh-hc-badge-warn { background: #FAEEDA; color: #854F0B; }
+.bksh-hc-badge-bad  { background: #FCEBEB; color: #A32D2D; }
+
+/* ── Quick-start backup controls ── */
+.bksh-quick-controls { display: flex !important; align-items: center !important; gap: 10px !important; flex-wrap: wrap !important; }
+.bksh-quick-controls select.bksh-select { display: none !important; }
+.bksh-csel--auto { width: 150px; min-width: 150px; }
