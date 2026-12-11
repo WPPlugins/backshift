@@ -753,6 +753,8 @@ class BKSH_Ajax {
         wp_send_json_success( [
             'message'  => 'Upload complete.',
             'filename' => $filename,
+            // Stored name only (no server path): needed to find the file on restore.
+            'file_path' => basename( $dest_path ),
         ] );
     }
 

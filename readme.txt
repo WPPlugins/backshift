@@ -4,7 +4,7 @@ Tags: backup, migration, restore, database backup, scheduled backups
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,8 +48,8 @@ BackShift is a young plugin. If you find a bug or something is unclear, please t
 
 1. Create a backup on the old site and download it.
 2. Install WordPress and BackShift on the new site.
-3. Open the **Restore** page, upload the backup file and enter the new site URL.
-4. Start the restore. URLs and the table prefix are updated automatically.
+3. Open the **Restore** page, upload the backup file.
+4. Start the restore. Note: this version does not yet replace the old site URL, so do not restore the database onto a different domain.
 
 == Frequently Asked Questions ==
 
@@ -67,7 +67,7 @@ In a protected folder inside your `wp-content/uploads` directory. Direct web acc
 
 = Can I restore a backup on a different domain? =
 
-Yes. Enter the new URL when restoring. BackShift replaces the old URL, including inside serialized data, and can change the database table prefix.
+Not yet. BackShift does not currently replace the old URL during a restore. Restoring the database on a different domain can send visitors to the old site.
 
 = Does BackShift send my data anywhere? =
 
@@ -96,6 +96,12 @@ Post in the support forum on this page, or see [backshift.ilyasm.dev/support](ht
 
 == Changelog ==
 
+= 2.1.1 =
+* Fixed: restoring an imported backup failed with "Backup file not found".
+* Fixed: a previously selected backup could be restored instead of the imported one.
+* Fixed: the Database and Files switches were ignored in the restore window on the Restore page.
+* Corrected the migration instructions.
+
 = 2.1.0 =
 * Tested with WordPress 7.2.
 * Updated website, documentation and support links.
@@ -112,6 +118,9 @@ Post in the support forum on this page, or see [backshift.ilyasm.dev/support](ht
 * Code quality, security and WordPress.org guideline fixes.
 
 == Upgrade Notice ==
+
+= 2.1.1 =
+Fixes restoring of imported backups.
 
 = 2.1.0 =
 Compatibility update for WordPress 7.2 with updated links and documentation. No changes to backups or settings.

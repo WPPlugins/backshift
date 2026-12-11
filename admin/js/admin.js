@@ -511,6 +511,9 @@
 
   $(document).on('click', '#bksh-do-restore, .bksh-restore-backup', function(){
     var $restoreSelf = $(this);
+    // The Restore page has the same IDs in the card and in the modal: read from the one that was clicked.
+    var $scope = $restoreSelf.closest('#bksh-restore-modal, #bksh-restore-options-card');
+    if (!$scope.length) $scope = $(document);
     bkshConfirm('Restore Backup', 'Restore this backup? Your site will be overwritten!', 'Restore', function() {
       var $btn = $restoreSelf.addClass('loading').prop('disabled',true);
       var $cancel = $('#bksh-restore-cancel-btn').prop('disabled', true);
@@ -544,12 +547,12 @@
       url: AX, type: 'POST', timeout: 600000,
       data: {
         action: 'bksh_restore_backup', nonce: N,
-        id:            $restoreSelf.data('id') || $('#bksh-restore-id').val() || '',
-        file_path:     $('#bksh-restore-filepath').val() || '',
+        id:            $restoreSelf.data('id') || $scope.find('#bksh-restore-id').val() || '',
+        file_path:     $scope.find('#bksh-restore-filepath').val() || '',
         new_url:       '',
         new_prefix:    '',
-        restore_db:    $('#bksh-restore-db').is(':checked') ? 1 : 0,
-        restore_files: $('#bksh-restore-files').is(':checked') ? 1 : 0,
+        restore_db:    $scope.find('#bksh-restore-db').is(':checked') ? 1 : 0,
+        restore_files: $scope.find('#bksh-restore-files').is(':checked') ? 1 : 0,
       },
       success: function(r) {
         timers.forEach(clearTimeout);
@@ -609,8 +612,8 @@
   /* Modals */
   $(document).on('click','.bksh-modal-open',function(){
     var t=$(this).data('modal'), $m=$('#'+t);
-    if($(this).data('id'))   $('#bksh-restore-id').val($(this).data('id'));
-    if($(this).data('path')) $('#bksh-restore-filepath').val($(this).data('path'));
+    if($(this).data('id'))   $m.find('#bksh-restore-id').val($(this).data('id'));
+    if($(this).data('path')) $m.find('#bksh-restore-filepath').val($(this).data('path'));
     
     // Reset progress + log state on each open
     $m.find('#bksh-restore-progress-wrap').hide();
@@ -1061,10 +1064,10 @@
           $zone.removeClass('uploading');
           if (!r.success) { showError(r.data.message || 'Assembly failed.'); return; }
 
-          // Success — PHP returns `filename` (not `file_path`) for security.
-          // The assembled file is stored as `uploaded-<id>-<filename>.zip` on
-          // the server; the restore handler resolves the full path server-side.
-          var uploadedFilename = r.data.filename || filename;
+          // Success — `file_path` is the stored file name (no server path);
+          // the restore handler looks it up in the backup directory.
+          var uploadedFilename = r.data.file_path;
+          $('#bksh-restore-options-card #bksh-restore-id').val(''); // forget any earlier selected backup
           $('#bksh-upload-progress').hide();
           $('#bksh-upload-ready').show();
           $('#bksh-upload-ready-name').text(filename);
