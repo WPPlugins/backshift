@@ -65,7 +65,7 @@ class BKSH_Admin {
         $page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         if ( ! in_array( $page, $this->all_pages(), true ) ) return;
 
-        // ── Global styles & scripts (all BackShift pages incl. pro) ──────────
+        // ── Global styles & scripts (all BackShift pages) ──────────
         wp_enqueue_style( 'dashicons' );
         wp_enqueue_style( 'bksh-admin', BKSH_PLUGIN_URL . 'admin/css/admin.css', [ 'dashicons' ], BKSH_VERSION );
 

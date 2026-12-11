@@ -223,7 +223,7 @@ $excl    = get_option('bksh_settings_exclusions', []);
 
     <div class="bksh-card" style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;padding:14px 16px;font-size:12px;color:var(--shift-muted)">
       <span>
-        <a href="https://backshift.gt.tc" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">backshift.gt.tc</a>
+        <a href="https://backshift.ilyasm.dev" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">backshift.ilyasm.dev</a>
         &nbsp;&middot;&nbsp; WordPress Backup &amp; Migration Plugin
       </span>
     </div>
@@ -240,8 +240,8 @@ $excl    = get_option('bksh_settings_exclusions', []);
           </div>
         </div>
         <div class="bksh-plugin-footer-actions">
-          <a href="https://backshift.gt.tc/documentation" class="bksh-btn bksh-btn-secondary bksh-btn-sm" target="_blank">📚 Documentation</a>
-          <a href="https://backshift.gt.tc/support" class="bksh-btn bksh-btn-secondary bksh-btn-sm" target="_blank">🛟 Support</a>
+          <a href="https://backshift.ilyasm.dev/documentation" class="bksh-btn bksh-btn-secondary bksh-btn-sm" target="_blank">📚 Documentation</a>
+          <a href="https://backshift.ilyasm.dev/support" class="bksh-btn bksh-btn-secondary bksh-btn-sm" target="_blank">🛟 Support</a>
           <a href="https://wordpress.org/support/plugin/backshift/reviews/" class="bksh-btn bksh-btn-rate bksh-btn-sm" target="_blank">⭐ Rate Plugin</a>
         </div>
       </div>

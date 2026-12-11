@@ -55,7 +55,7 @@ class BKSH_Restore_Engine {
         // Give restore plenty of time — large backups can take several minutes.
         set_time_limit( 600 ); // phpcs:ignore WordPress.PHP.DiscouragedFunctions.set_time_limit_set_time_limit,Squiz.PHP.DiscouragedFunctions.Discouraged -- necessary for restore operations
 
-        // Fire restore started hook for Pro alerts and other listeners.
+        // Fire restore started hook for other listeners.
         do_action( 'bksh_restore_started', $restore_id, $restore_label );
 
         $extract_dir = BKSH_BACKUP_DIR . $restore_id . '/';
@@ -336,8 +336,13 @@ class BKSH_Restore_Engine {
     }
 
     private function update_wpconfig( $opts ) {
+        // wp-config.php must be edited in place after a restore (table prefix / URL), so ABSPATH is intentional here.
+        // It may also live one directory above the WordPress root.
         $config = ABSPATH . 'wp-config.php';
-        if ( ! file_exists( $config ) ) return;
+        if ( ! file_exists( $config ) && file_exists( dirname( ABSPATH ) . '/wp-config.php' ) && ! file_exists( dirname( ABSPATH ) . '/wp-settings.php' ) ) {
+            $config = dirname( ABSPATH ) . '/wp-config.php';
+        }
+        if ( ! file_exists( $config ) || ! wp_is_writable( $config ) ) return;
 
         $content = file_get_contents( $config );
 
@@ -355,7 +360,7 @@ class BKSH_Restore_Engine {
             $content = str_replace( $opts['old_url'], $opts['new_url'], $content );
         }
 
-        file_put_contents( $config, $content );
+        file_put_contents( $config, $content ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, PluginCheck.CodeAnalysis.WriteFile.ABSPATHDetected -- intentional: restore updates wp-config.php.
         $this->log( 'wp-config.php updated.' );
     }
 

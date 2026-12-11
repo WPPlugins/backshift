@@ -77,7 +77,7 @@ wp_add_inline_script(
   <?php include __DIR__ . '/partials/header.php'; ?>
   <div class="bksh-content">
 
-    <div style="position:fixed;width:400px;height:400px;bottom:-80px;right:-80px;background:#FFFFFF;opacity:.09;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0" aria-hidden="true"></div>
+    <div style="position:fixed;width:400px;height:400px;bottom:-80px;right:-80px;background:#10c080;opacity:.09;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0" aria-hidden="true"></div>
 
     <!-- ── 1. Stat Cards ─────────────────────────────────────────────────── -->
     <div class="bksh-stats">
