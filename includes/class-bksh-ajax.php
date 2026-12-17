@@ -867,7 +867,6 @@ class BKSH_Ajax {
                 'on_failure' => $on_failure ? 1 : 0,
                 'notify_on'  => ( $on_success && $on_failure ) ? 'both' : ( $on_success ? 'success' : 'failure' ),
                 'email'      => sanitize_email( wp_unslash( $raw_data['email'] ?? '' ) ),
-                'webhook_url'=> esc_url_raw( wp_unslash( $raw_data['webhook_url'] ?? '' ) ),
             ];
 
             // Write to both keys: view reads bksh_settings_notifications, mailer reads bksh_notifications

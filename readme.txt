@@ -4,7 +4,7 @@ Tags: backup, migration, restore, database backup, scheduled backups
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,6 +67,10 @@ It is designed for it. The chunked engine splits work into small steps and resum
 
 In a protected folder inside your `wp-content/uploads` directory. Direct web access is blocked with `.htaccess` rules. Download important backups and keep a copy off the server.
 
+= Can BackShift send backups to cloud storage? =
+
+The free version stores backups on your own server and lets you download them. Remote destinations such as Amazon S3, Google Drive or Dropbox are available in [BackShift Pro](https://backshift.ilyasm.dev/pricing). This free plugin has no locked or disabled features.
+
 = Can I restore a backup on a different domain? =
 
 Yes. When you restore a backup on a site with a different address, BackShift replaces the old address in the database, including serialized data, and updates wp-config.php. Make a backup of the destination site first, and check your pages and links after the restore.
@@ -97,6 +101,9 @@ Post in the support forum on this page, or see [backshift.ilyasm.dev/support](ht
 6. Settings page (dark mode)
 
 == Changelog ==
+
+= 2.1.3 =
+* Removed the "Webhook URL" field from the notification settings. It was saved but never used, so no webhook was ever sent. Email notifications are unchanged.
 
 = 2.1.2 =
 * Security: backup download links now expire after 15 minutes. Before, a link stayed valid for as long as the backup existed.
@@ -129,6 +136,9 @@ Post in the support forum on this page, or see [backshift.ilyasm.dev/support](ht
 * Code quality, security and WordPress.org guideline fixes.
 
 == Upgrade Notice ==
+
+= 2.1.3 =
+Small cleanup: removes an unused setting. No changes to backups, restores or email notifications.
 
 = 2.1.2 =
 Security update. Backup download links now expire and the backup folder protection is stronger. Restoring onto a new domain now updates the site address.

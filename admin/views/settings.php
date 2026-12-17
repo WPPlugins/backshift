@@ -160,11 +160,6 @@ $excl    = get_option('bksh_settings_exclusions', []);
               <label class="bksh-label">Notification Email</label>
               <input name="email" class="bksh-input" type="email" value="<?php echo esc_attr($notif['email']??get_bloginfo('admin_email')) ?>" placeholder="admin@example.com">
             </div>
-            <div class="bksh-form-row">
-              <label class="bksh-label">Webhook URL (Slack / Discord / custom)</label>
-              <input name="webhook_url" class="bksh-input" value="<?php echo esc_attr($notif['webhook_url']??'') ?>" placeholder="https://hooks.slack.com/…">
-              <div class="bksh-input-hint">A JSON POST will be sent to this URL after every backup.</div>
-            </div>
             <button type="submit" class="bksh-btn bksh-btn-primary">Save Notification Settings</button>
           </form>
         </div>

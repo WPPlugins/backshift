@@ -3,7 +3,7 @@
  * Plugin Name:       BackShift — Backup & Migration
  * Plugin URI:        https://wordpress.org/plugins/backshift
  * Description:       Professional WordPress backup, restore and migration. One-click backups, scheduled automation, and easy restore — free forever.
- * Version:           2.1.2
+ * Version:           2.1.3
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            yahakker
@@ -15,7 +15,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BKSH_VERSION',    '2.1.2' );
+define( 'BKSH_VERSION',    '2.1.3' );
 define( 'BKSH_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BKSH_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
