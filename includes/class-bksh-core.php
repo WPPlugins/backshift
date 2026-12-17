@@ -129,6 +129,29 @@ class BKSH_Core {
         }
     }
 
+    /**
+     * Keep a directory from being browsed or downloaded directly.
+     *
+     * Works on Apache 2.4 and 2.2 (.htaccess) and adds an index.php so directory
+     * listings stay empty on any server. Nginx ignores .htaccess, so on Nginx the
+     * long random file names are the main protection; see the notice in Settings.
+     */
+    public static function protect_dir( string $dir ): void {
+        $dir = trailingslashit( $dir );
+        if ( ! is_dir( $dir ) || ! wp_is_writable( $dir ) ) {
+            return;
+        }
+        $htaccess = "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n";
+        // phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents,WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- small security files written on activation/upgrade
+        if ( ! file_exists( $dir . '.htaccess' ) || false === strpos( (string) file_get_contents( $dir . '.htaccess' ), 'mod_authz_core' ) ) {
+            file_put_contents( $dir . '.htaccess', $htaccess );
+        }
+        if ( ! file_exists( $dir . 'index.php' ) ) {
+            file_put_contents( $dir . 'index.php', "<?php\n// Silence is golden.\n" );
+        }
+        // phpcs:enable
+    }
+
     public static function maybe_upgrade() {
         if ( get_option( 'bksh_version' ) !== BKSH_VERSION ) {
             self::activate();
@@ -208,8 +231,9 @@ class BKSH_Core {
         $backup_dir = self::backup_dir();
         if ( ! file_exists( $backup_dir ) ) {
             wp_mkdir_p( $backup_dir );
-            file_put_contents( $backup_dir . '.htaccess', 'Deny from all' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- writing security file at plugin activation
         }
+        // Runs on every activation/upgrade so existing installs get the improved protection too.
+        self::protect_dir( $backup_dir );
 
         update_option( 'bksh_version', BKSH_VERSION );
         update_option( 'bksh_installed_at', current_time( 'mysql' ) );

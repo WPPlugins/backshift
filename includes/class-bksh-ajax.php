@@ -293,7 +293,7 @@ class BKSH_Ajax {
      * so the backup survives even when the browser tab is closed and WP-Cron has
      * not fired yet (DISABLE_WP_CRON, no site visitors, etc.).
      *
-     * Security: token = hash_hmac('sha256', backup_id, AUTH_KEY).
+     * Security: token = hash_hmac('sha256', 'run|' . backup_id, wp_salt('auth')).
      * No WP login required — the token is the authentication.
      */
     public function background_run() {
@@ -305,7 +305,7 @@ class BKSH_Ajax {
         $token     = sanitize_text_field( wp_unslash( $_POST['token']     ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 
         // Validate token
-        $expected = hash_hmac( 'sha256', $backup_id, AUTH_KEY );
+        $expected = self::sign( 'run|' . $backup_id );
         if ( empty( $backup_id ) || ! hash_equals( $expected, $token ) ) {
             wp_send_json_error( [ 'message' => 'Invalid token.' ], 403 );
         }
@@ -399,10 +399,18 @@ class BKSH_Ajax {
      *
      * @param string $backup_id UUID of the running backup.
      */
+    /**
+     * Sign a value with the site's auth salt. The purpose prefix keeps tokens for
+     * different actions (background run vs. download) from being interchangeable.
+     */
+    private static function sign( string $data ): string {
+        return hash_hmac( 'sha256', $data, wp_salt( 'auth' ) );
+    }
+
     public static function bksh_spawn_background_runner( string $backup_id ): void {
         if ( empty( $backup_id ) ) return;
 
-        $token = hash_hmac( 'sha256', $backup_id, AUTH_KEY );
+        $token = self::sign( 'run|' . $backup_id );
         $url   = admin_url( 'admin-ajax.php' );
 
         wp_remote_post( $url, [
@@ -490,13 +498,28 @@ class BKSH_Ajax {
             }
         }
 
+        // Validate migration input: the prefix ends up in SQL and wp-config.php, the URL in the database.
+        $new_prefix = sanitize_text_field( wp_unslash( $_POST['new_prefix'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verify() handles nonce
+        if ( '' !== $new_prefix && ! preg_match( '/^[A-Za-z0-9_]{1,40}$/', $new_prefix ) ) {
+            wp_send_json_error( [ 'message' => 'Invalid table prefix. Use only letters, numbers and underscores.' ] );
+        }
+        $new_url = untrailingslashit( esc_url_raw( wp_unslash( $_POST['new_url'] ?? '' ), [ 'http', 'https' ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verify() handles nonce
+        if ( ! empty( $_POST['new_url'] ) && '' === $new_url ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verify() handles nonce
+            wp_send_json_error( [ 'message' => 'Invalid site URL. Use a full address such as https://example.com.' ] );
+        }
+        // The restore screen sends no URL. Default to this site's own address, so a backup
+        // restored onto a new domain gets its URLs rewritten. On the same site old == new: no change.
+        if ( '' === $new_url ) {
+            $new_url = untrailingslashit( site_url() );
+        }
+
         $engine = new BKSH_Restore_Engine();
         $result = $engine->run( [
             'file_path'        => $file_path,
             'restore_db'       => ! empty( $_POST['restore_db'] ),    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verify() handles nonce
             'restore_files'    => ! empty( $_POST['restore_files'] ), // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verify() handles nonce
-            'new_url'          => sanitize_text_field( wp_unslash( $_POST['new_url']    ?? '' ) ), // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verify() handles nonce
-            'new_prefix'       => sanitize_text_field( wp_unslash( $_POST['new_prefix'] ?? '' ) ), // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verify() handles nonce
+            'new_url'          => $new_url,
+            'new_prefix'       => $new_prefix,
             'source_backup_id' => $row ? (int) $row->id : 0, // needed to preserve the backup row after DB restore
         ] );
         if ( is_wp_error( $result ) ) {
@@ -795,10 +818,7 @@ class BKSH_Ajax {
         }
 
         // Protect the directory with a .htaccess file using WP_Filesystem.
-        $htaccess = trailingslashit( $real_path ) . '.htaccess';
-        if ( ! $wp_filesystem->exists( $htaccess ) ) {
-            $wp_filesystem->put_contents( $htaccess, 'Deny from all', FS_CHMOD_FILE );
-        }
+        BKSH_Core::protect_dir( $real_path );
 
         update_option( 'bksh_local_backup_path', $real_path );
         wp_send_json_success( [ 'message' => 'Path saved: ' . $real_path, 'path' => $real_path ] );
@@ -1138,9 +1158,11 @@ class BKSH_Ajax {
         if ( ! $row ) {
             wp_send_json_error( [ 'message' => 'Backup not found.' ] );
         }
-        $token = hash_hmac( 'sha256', $row->backup_id, AUTH_KEY );
-        $url   = admin_url( 'admin-ajax.php?action=bksh_serve_backup&backup_id=' . rawurlencode( $row->backup_id ) . '&token=' . $token );
-        wp_send_json_success( [ 'url' => $url ] );
+        // Signed link that expires after 15 minutes, so a leaked URL stops working.
+        $expires = time() + 15 * MINUTE_IN_SECONDS;
+        $token   = self::sign( 'download|' . $row->backup_id . '|' . $expires );
+        $url     = admin_url( 'admin-ajax.php?action=bksh_serve_backup&backup_id=' . rawurlencode( $row->backup_id ) . '&expires=' . $expires . '&token=' . $token );
+        wp_send_json_success( [ 'url' => $url, 'expires' => $expires ] );
     }
 
     /**
@@ -1151,11 +1173,13 @@ class BKSH_Ajax {
         global $wpdb;
         $backup_id = sanitize_text_field( wp_unslash( $_GET['backup_id'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- token-authenticated endpoint, no nonce used
         $token     = sanitize_text_field( wp_unslash( $_GET['token']     ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- token-authenticated endpoint, no nonce used
+        $expires   = absint( $_GET['expires'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- token-authenticated endpoint, no nonce used
         $row       = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}bksh_backups WHERE backup_id=%s", $backup_id ) );
 
-        $expected = hash_hmac( 'sha256', $row ? $row->backup_id : 'invalid', AUTH_KEY );
-        if ( ! $row || ! hash_equals( $expected, $token ) || ! file_exists( $row->file_path ) ) {
-            wp_die( 'Invalid request.', 'Forbidden', [ 'response' => 403 ] );
+        // The link must not be expired, and the signature must match backup + expiry.
+        $expected = self::sign( 'download|' . ( $row ? $row->backup_id : 'invalid' ) . '|' . $expires );
+        if ( ! $row || $expires < time() || ! hash_equals( $expected, $token ) || ! file_exists( $row->file_path ) ) {
+            wp_die( 'Invalid or expired link.', 'Forbidden', [ 'response' => 403 ] );
         }
 
         while ( ob_get_level() ) ob_end_clean();

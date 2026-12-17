@@ -653,7 +653,7 @@ class BKSH_Backup_Engine {
     }
 
     private function pack_archive() {
-        $archive = BKSH_BACKUP_DIR . 'backshift-' . current_time( 'Ymd-His' ) . '-' . substr( $this->backup_id, 0, 8 ) . '.zip';
+        $archive = BKSH_BACKUP_DIR . 'backshift-' . current_time( 'Ymd-His' ) . '-' . substr( str_replace( '-', '', $this->backup_id ), 0, 20 ) . '.zip';
         $zip     = new ZipArchive();
         if ( $zip->open( $archive, ZipArchive::CREATE | ZipArchive::OVERWRITE ) !== true ) {
             return new WP_Error( 'pack_open', 'Cannot create .zip archive.' );

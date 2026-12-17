@@ -254,7 +254,9 @@ class BKSH_Restore_Engine {
 
     private function migrate_sql( $sql, $opts ) {
         // Handle prefix rename
-        if ( ! empty( $opts['old_prefix'] ) && ! empty( $opts['new_prefix'] ) && $opts['old_prefix'] !== $opts['new_prefix'] ) {
+        $safe_prefix = '/^[A-Za-z0-9_]{1,40}$/';
+        if ( ! empty( $opts['old_prefix'] ) && ! empty( $opts['new_prefix'] ) && $opts['old_prefix'] !== $opts['new_prefix']
+            && preg_match( $safe_prefix, $opts['old_prefix'] ) && preg_match( $safe_prefix, $opts['new_prefix'] ) ) {
             $sql = str_replace(
                 [ "CREATE TABLE `{$opts['old_prefix']}", "INSERT INTO `{$opts['old_prefix']}", "DROP TABLE IF EXISTS `{$opts['old_prefix']}" ],
                 [ "CREATE TABLE `{$opts['new_prefix']}", "INSERT INTO `{$opts['new_prefix']}", "DROP TABLE IF EXISTS `{$opts['new_prefix']}" ],
@@ -347,7 +349,7 @@ class BKSH_Restore_Engine {
         $content = file_get_contents( $config );
 
         // Update prefix
-        if ( ! empty( $opts['new_prefix'] ) ) {
+        if ( ! empty( $opts['new_prefix'] ) && preg_match( '/^[A-Za-z0-9_]{1,40}$/', $opts['new_prefix'] ) ) {
             $content = preg_replace(
                 "/\\\$table_prefix\s*=\s*['\"][^'\"]*['\"];/",
                 "\$table_prefix = '{$opts['new_prefix']}';",

@@ -45,7 +45,7 @@ $excl    = get_option('bksh_settings_exclusions', []);
 
         <div class="bksh-alert bksh-alert-info" style="margin-bottom:24px">
           <span>💡</span>
-          <span>Backups are stored in <code>uploads/backshift-backups/</code> by default, protected by <code>.htaccess</code>. For extra security, store them <strong>outside the web root</strong> — e.g. <code>/home/user/backups/</code>.</span>
+          <span>Backups are stored in <code>uploads/backshift-backups/</code>, protected by <code>.htaccess</code> (Apache, LiteSpeed) and given long random file names. <strong>Running Nginx?</strong> It ignores <code>.htaccess</code>, so add a rule that denies access to <code>/wp-content/uploads/backshift-backups/</code>. A custom location must be a folder inside the uploads directory.</span>
         </div>
 
         <form id="bksh-local-storage-form" method="post" onsubmit="return false;">
